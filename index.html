@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZN Developer — Web Development Services | Dispute Resolution Council</title>
+    <meta name="description" content="Offer services to build Design of a website of Dispute Resolution Council. ZN Developer - Skilled web developer creating high-quality websites for businesses of all sizes.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #222240;
+            --accent-1: #6c5ce7;
+            --accent-2: #00cec9;
+            --accent-3: #fd79a8;
+            --accent-gradient: linear-gradient(135deg, #6c5ce7, #00cec9);
+            --accent-gradient-2: linear-gradient(135deg, #fd79a8, #6c5ce7);
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0b8;
+            --text-muted: #6b6b80;
+            --border: rgba(108, 92, 231, 0.15);
+            --glow: rgba(108, 92, 231, 0.4);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-1) var(--bg-primary);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection { background: var(--accent-1); color: white; }
+
+        /* ======================== CURSOR GLOW ======================== */
+        .cursor-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(108,92,231,0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        /* ======================== NAVIGATION ======================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(20px);
+            background: rgba(10, 10, 15, 0.7);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav.scrolled { padding: 0.7rem 2rem; background: rgba(10, 10, 15, 0.92); }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .nav-logo img {
+            height: 36px;
+            width: 36px;
+            border-radius: 8px;
+            -webkit-filter: brightness(1.2);
+        }
+
+        .nav-logo span { font-weight: 400; opacity: 0.7; }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            padding: 0.6rem 1.4rem;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--glow); }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span { width: 25px; height: 2px; background: var(--text-primary); transition: all 0.3s; }
+
+        /* ======================== HERO ======================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 2rem 4rem;
+            overflow: hidden;
+        }
+
+        .hero-bg { position: absolute; inset: 0; overflow: hidden; }
+
+        .hero-bg .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: orbFloat 20s ease-in-out infinite;
+        }
+
+        .hero-bg .orb-1 { width: 600px; height: 600px; background: var(--accent-1); top: -200px; right: -100px; }
+        .hero-bg .orb-2 { width: 400px; height: 400px; background: var(--accent-2); bottom: -100px; left: -100px; animation-delay: -7s; }
+        .hero-bg .orb-3 { width: 300px; height: 300px; background: var(--accent-3); top: 50%; left: 50%; animation-delay: -14s; }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -40px) scale(1.05); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(40px, 30px) scale(1.02); }
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(108,92,231,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(108,92,231,0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+
+        .hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.2rem;
+            background: rgba(108, 92, 231, 0.1);
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent-2);
+            margin-bottom: 2rem;
+            animation: fadeUp 0.8s ease-out;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+            animation: fadeUp 0.8s ease-out 0.1s both;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            animation: fadeUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp 0.8s ease-out 0.3s both;
+        }
+
+        .btn-primary {
+            padding: 0.9rem 2.2rem;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px var(--glow); }
+        .btn-primary:hover::before { opacity: 1; }
+
+        .btn-secondary {
+            padding: 0.9rem 2.2rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover { border-color: var(--accent-1); background: rgba(108, 92, 231, 0.1); transform: translateY(-2px); }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            animation: fadeUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-stat { text-align: center; }
+
+        .hero-stat .number {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-stat .label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ======================== SECTION COMMON ======================== */
+        section { padding: 6rem 2rem; position: relative; }
+
+        .section-container { max-width: 1200px; margin: 0 auto; }
+
+        .section-header { text-align: center; margin-bottom: 4rem; }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-2);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle { color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+
+        /* ======================== SERVICES ======================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover { transform: translateY(-8px); border-color: rgba(108, 92, 231, 0.3); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); background: var(--bg-card-hover); }
+        .service-card:hover::before { transform: scaleX(1); }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-icon.purple { background: rgba(108, 92, 231, 0.15); }
+        .service-icon.teal { background: rgba(0, 206, 201, 0.15); }
+        .service-icon.pink { background: rgba(253, 121, 168, 0.15); }
+        .service-icon.blue { background: rgba(116, 185, 255, 0.15); }
+
+        .service-card h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 0.8rem; }
+        .service-card p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; }
+
+        .service-card .service-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+
+        .service-card .service-tags span {
+            padding: 0.3rem 0.8rem;
+            background: rgba(108, 92, 231, 0.08);
+            border: 1px solid rgba(108, 92, 231, 0.12);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* ======================== FEATURED PROJECT ======================== */
+        .featured-project {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .featured-gallery {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            aspect-ratio: 16/10;
+            border: 1px solid var(--border);
+        }
+
+        .featured-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .featured-gallery:hover img { transform: scale(1.05); }
+
+        .featured-gallery .gallery-nav {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 5;
+        }
+
+        .gallery-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gallery-dot.active { background: var(--accent-2); transform: scale(1.3); }
+
+        .featured-info { padding: 1rem 0; }
+
+        .featured-info .project-type {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(0, 206, 201, 0.1);
+            border: 1px solid rgba(0, 206, 201, 0.2);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-2);
+            margin-bottom: 1rem;
+        }
+
+        .featured-info h2 {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .featured-info .description {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .featured-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .featured-stat {
+            text-align: center;
+            padding: 1rem;
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        .featured-stat .fs-value {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .featured-stat .fs-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+        .featured-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+        .featured-tech span {
+            padding: 0.4rem 1rem;
+            background: rgba(108, 92, 231, 0.1);
+            border: 1px solid rgba(108, 92, 231, 0.15);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--accent-2);
+        }
+
+        /* ======================== PROJECT GALLERY ======================== */
+        .gallery-section .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            aspect-ratio: 16/10;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+
+        .gallery-item:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); border-color: rgba(108, 92, 231, 0.3); }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item:hover img { transform: scale(1.08); }
+
+        .gallery-item .gallery-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: linear-gradient(to top, rgba(10,10,15,0.95), transparent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover .gallery-label { opacity: 1; transform: translateY(0); }
+
+        /* ======================== PORTFOLIO ======================== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .portfolio-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .portfolio-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); border-color: rgba(108, 92, 231, 0.3); }
+
+        .portfolio-thumb {
+            height: 240px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .portfolio-card:hover .portfolio-thumb img { transform: scale(1.05); }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10,10,15,0.95) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+
+        .portfolio-overlay .view-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.2rem;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            width: fit-content;
+            transform: translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .portfolio-card:hover .view-btn { transform: translateY(0); }
+
+        .portfolio-info { padding: 1.5rem; }
+
+        .portfolio-info .category {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-2);
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-info h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .portfolio-info p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem; }
+
+        .portfolio-meta { display: flex; gap: 1.5rem; }
+
+        .portfolio-meta span { font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.3rem; }
+
+        /* ======================== STATS ======================== */
+        .stats-section { background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+
+        .stat-item { text-align: center; padding: 2rem; }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label { color: var(--text-secondary); font-size: 0.95rem; }
+
+        /* ======================== PROCESS ======================== */
+        .process-timeline { position: relative; max-width: 800px; margin: 0 auto; }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+            transform: translateX(-50%);
+        }
+
+        .process-step { display: flex; align-items: center; gap: 3rem; margin-bottom: 3rem; position: relative; }
+        .process-step:nth-child(even) { flex-direction: row-reverse; }
+
+        .process-step .step-content {
+            flex: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .process-step .step-content:hover { border-color: rgba(108, 92, 231, 0.3); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2); }
+
+        .process-step .step-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 48px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.1rem;
+            z-index: 2;
+            box-shadow: 0 0 30px var(--glow);
+        }
+
+        .process-step .step-content h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .process-step .step-content p { color: var(--text-secondary); font-size: 0.95rem; }
+        .step-spacer { flex: 1; }
+
+        /* ======================== ABOUT ======================== */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+
+        .about-image { position: relative; }
+
+        .about-image .image-frame {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .about-image .image-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        .about-image .floating-card {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .floating-card .fc-number {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .floating-card .fc-label { font-size: 0.8rem; color: var(--text-secondary); }
+
+        .about-content h2 { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; margin-bottom: 1.5rem; letter-spacing: -1px; }
+        .about-content p { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem; }
+
+        .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem;
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        .highlight-item .hi-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(108, 92, 231, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .highlight-item .hi-text { font-size: 0.9rem; font-weight: 500; }
+
+        /* ======================== TESTIMONIALS ======================== */
+        .testimonials-track {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 1rem 0;
+            scrollbar-width: none;
+        }
+
+        .testimonials-track::-webkit-scrollbar { display: none; }
+
+        .testimonial-card {
+            min-width: 380px;
+            scroll-snap-align: start;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover { border-color: rgba(108, 92, 231, 0.3); transform: translateY(-4px); }
+
+        .testimonial-stars { color: #ffd32a; font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+
+        .testimonial-card blockquote { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
+
+        .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .testimonial-avatar.t1 { background: var(--accent-1); }
+        .testimonial-avatar.t2 { background: var(--accent-2); }
+        .testimonial-avatar.t3 { background: var(--accent-3); }
+
+        .testimonial-author .ta-name { font-weight: 600; font-size: 0.95rem; }
+        .testimonial-author .ta-role { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* ======================== CONTACT ======================== */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+
+        .contact-info h2 { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; letter-spacing: -1px; }
+        .contact-info > p { color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.7; }
+
+        .contact-methods { display: flex; flex-direction: column; gap: 1.2rem; }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .contact-method:hover { border-color: var(--accent-1); transform: translateX(6px); }
+
+        .contact-method .cm-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(108, 92, 231, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-method .cm-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.2rem; }
+        .contact-method .cm-value { font-weight: 600; font-size: 0.95rem; }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.5rem; color: var(--text-secondary); }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--accent-1); box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15); }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: var(--radius-sm);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--glow); }
+
+        .form-submit .spinner { display: none; width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto; }
+        .form-submit.loading .btn-text { display: none; }
+        .form-submit.loading .spinner { display: block; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ======================== FOOTER ======================== */
+        footer { background: var(--bg-secondary); border-top: 1px solid var(--border); padding: 4rem 2rem 2rem; }
+
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
+
+        .footer-brand .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; }
+
+        .footer-col h4 { font-family: var(--font-display); font-weight: 700; margin-bottom: 1.2rem; font-size: 0.95rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 0.6rem; }
+        .footer-col a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .footer-col a:hover { color: var(--accent-2); }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-social { display: flex; gap: 1rem; }
+
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover { border-color: var(--accent-1); background: rgba(108, 92, 231, 0.15); transform: translateY(-3px); }
+
+        /* ======================== SCROLL REVEAL ======================== */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ======================== MODAL ======================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+        .modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            max-width: 800px;
+            width: 92%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-overlay.active .modal { transform: scale(1) translateY(0); }
+
+        .modal-close {
+            float: right;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover { background: var(--accent-1); border-color: var(--accent-1); }
+
+        .modal h2 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; margin-bottom: 1rem; }
+
+        .modal .modal-img {
+            width: 100%;
+            border-radius: var(--radius-sm);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal p { color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem; }
+
+        .modal .modal-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+
+        .modal .modal-tech span {
+            padding: 0.4rem 1rem;
+            background: rgba(108, 92, 231, 0.1);
+            border: 1px solid rgba(108, 92, 231, 0.15);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--accent-2);
+        }
+
+        /* ======================== RESPONSIVE ======================== */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                inset: 0;
+                background: rgba(10, 10, 15, 0.98);
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                z-index: 1000;
+            }
+            .nav-links.open a { font-size: 1.3rem; }
+            .hero-stats { gap: 2rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .featured-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .gallery-section .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-timeline::before { left: 24px; }
+            .process-step { flex-direction: column !important; gap: 1rem; }
+            .process-step .step-number { position: relative; left: 0; transform: none; }
+            .step-spacer { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero-stats { flex-direction: column; gap: 1.5rem; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .testimonial-card { min-width: 300px; }
+            .footer-content { grid-template-columns: 1fr; }
+            .about-highlights { grid-template-columns: 1fr; }
+            .featured-stats { grid-template-columns: repeat(2, 1fr); }
+            .gallery-section .gallery-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+
+        /* ======================== TOAST ======================== */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            max-width: 90vw;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .toast-success { background: linear-gradient(135deg, #00b894, #00cec9); color: white; }
+        .toast-error { background: linear-gradient(135deg, #d63031, #e17055); color: white; }
+        .toast-info { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: white; }
+
+        /* ======================== WHATSAPP BUTTON ======================== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1500;
+            transition: all 0.3s;
+            text-decoration: none;
+            animation: whatsappPulse 2s ease-in-out infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6); }
+        .whatsapp-float svg { width: 32px; height: 32px; fill: white; }
+        @keyframes whatsappPulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 4px 30px rgba(37, 211, 102, 0.7); }
+        }
+
+        /* ======================== BACK TO TOP ======================== */
+        .back-to-top {
+            position: fixed;
+            bottom: 6rem;
+            right: 2.2rem;
+            width: 44px;
+            height: 44px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px var(--glow);
+            z-index: 1500;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: white;
+            font-size: 1.2rem;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+        }
+        .back-to-top.visible { opacity: 1; pointer-events: all; transform: translateY(0); }
+        .back-to-top:hover { transform: translateY(-3px); box-shadow: 0 8px 30px var(--glow); }
+    </style>
+</head>
+<body>
+
+<!-- Cursor Glow -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Navigation -->
+<nav id="navbar">
+    <div class="nav-logo">
+        <img src="https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/dallc2b7e-2024-12-08-16.34.08-a-modern-sleek-logo-design-for-a-website-development-brand-named-zn-developer.-the-logo-features-a-stylized-combination-of-the-letters-z-and-n-.webp?w=50" alt="ZN Developer Logo">
+        ZN<span>Developer</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#project">Project</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="hero-grid"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="dot"></span>
+            Available for new projects
+        </div>
+        <h1>We Build <span class="gradient-text">Digital Experiences</span> That Convert</h1>
+        <p>Offer services to build design of a website of Dispute Resolution Council. From stunning websites to powerful web applications — we craft digital solutions that help businesses grow.</p>
+        <div class="hero-actions">
+            <a href="#project" class="btn-primary" onclick="smoothScroll(event, '#project')">View Our Work →</a>
+            <a href="#contact" class="btn-secondary" onclick="smoothScroll(event, '#contact')">Get Free Quote</a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="number" data-target="50">0</div>
+                <div class="label">Projects Delivered</div>
+            </div>
+            <div class="hero-stat">
+                <div class="number" data-target="35">0</div>
+                <div class="label">Happy Clients</div>
+            </div>
+            <div class="hero-stat">
+                <div class="number" data-target="5">0</div>
+                <div class="label">Years Experience</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <div class="section-tag">What We Do</div>
+            <h2 class="section-title">Services Tailored to Your Vision</h2>
+            <p class="section-subtitle">End-to-end digital solutions designed to elevate your brand and accelerate growth.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal reveal-delay-1">
+                <div class="service-icon purple">🌐</div>
+                <h3>Web Development</h3>
+                <p>Custom-built, responsive websites that look stunning on every device. From landing pages to complex web applications like the Dispute Resolution Council platform.</p>
+                <div class="service-tags">
+                    <span>React</span><span>Next.js</span><span>WordPress</span><span>Node.js</span>
+                </div>
+            </div>
+            <div class="service-card reveal reveal-delay-2">
+                <div class="service-icon teal">📱</div>
+                <h3>Mobile Applications</h3>
+                <p>Native and cross-platform mobile apps that deliver seamless experiences across iOS and Android.</p>
+                <div class="service-tags">
+                    <span>React Native</span><span>Flutter</span><span>iOS</span><span>Android</span>
+                </div>
+            </div>
+            <div class="service-card reveal reveal-delay-3">
+                <div class="service-icon pink">🎨</div>
+                <h3>UI/UX Design</h3>
+                <p>User-centered design that transforms complex ideas into intuitive, beautiful interfaces people love to use.</p>
+                <div class="service-tags">
+                    <span>Figma</span><span>Prototyping</span><span>Design Systems</span>
+                </div>
+            </div>
+            <div class="service-card reveal reveal-delay-1">
+                <div class="service-icon blue">⚡</div>
+                <h3>E-Commerce Solutions</h3>
+                <p>Full-stack e-commerce platforms with payment integration, inventory management, and analytics dashboards.</p>
+                <div class="service-tags">
+                    <span>Shopify</span><span>WooCommerce</span><span>Custom</span>
+                </div>
+            </div>
+            <div class="service-card reveal reveal-delay-2">
+                <div class="service-icon teal">🔧</div>
+                <h3>API & Backend</h3>
+                <p>Robust backend architecture, RESTful APIs, and cloud infrastructure that scale with your business.</p>
+                <div class="service-tags">
+                    <span>Python</span><span>Django</span><span>AWS</span><span>Firebase</span>
+                </div>
+            </div>
+            <div class="service-card reveal reveal-delay-3">
+                <div class="service-icon purple">📈</div>
+                <h3>SEO & Performance</h3>
+                <p>Technical SEO, Core Web Vitals optimization, and performance tuning to maximize your online visibility.</p>
+                <div class="service-tags">
+                    <span>Analytics</span><span>Speed</span><span>Strategy</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Project: Dispute Resolution Council -->
+<section class="featured-project" id="project">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <div class="section-tag">Featured Project</div>
+            <h2 class="section-title">Dispute Resolution Council</h2>
+            <p class="section-subtitle">A comprehensive web application for mediation and arbitration services.</p>
+        </div>
+        <div class="featured-grid">
+            <div class="featured-gallery reveal" id="mainGallery">
+                <img src="https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/admin-dashboard.jpg" alt="DRC Admin Dashboard" id="galleryMainImg">
+                <div class="gallery-nav">
+                    <button class="gallery-dot active" data-img="https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/admin-dashboard.jpg" onclick="changeGallery(this)"></button>
+                    <button class="gallery-dot" data-img="https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/signup.jpg" onclick="changeGallery(this)"></button>
+                    <button class="gallery-dot" data-img="https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/signin.jpg" onclick="changeGallery(this)"></button>
+                    <button class="gallery-dot" data-img="https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/sectrary.jpg" onclick="changeGallery(this)"></button>
+                    <button class="gallery-dot" data-img="https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/register-case.jpg" onclick="changeGallery(this)"></button>
+                    <button class="gallery-dot" data-img="https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/case-reports.jpg" onclick="changeGallery(this)"></button>
+                </div>
+            </div>
+            <div class="featured-info reveal">
+                <span class="project-type">Web Application</span>
+                <h2>Dispute Resolution Council</h2>
+                <p class="description">"The Dispute Resolution Council (DRC) provides an impartial platform for resolving conflicts through mediation and arbitration, promoting harmony and justice by offering fair, transparent, and efficient dispute resolution services."</p>
+                <div class="featured-stats">
+                    <div class="featured-stat">
+                        <div class="fs-value">$50</div>
+                        <div class="fs-label">Project Value</div>
+                    </div>
+                    <div class="featured-stat">
+                        <div class="fs-value">2023</div>
+                        <div class="fs-label">Developed</div>
+                    </div>
+                    <div class="featured-stat">
+                        <div class="fs-value">1.2k</div>
+                        <div class="fs-label">Downloads</div>
+                    </div>
+                    <div class="featured-stat">
+                        <div class="fs-value">2k</div>
+                        <div class="fs-label">Recommendations</div>
+                    </div>
+                </div>
+                <div class="featured-tech">
+                    <span>React</span><span>Node.js</span><span>MongoDB</span><span>Socket.io</span><span>Express</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Project Gallery -->
+<section class="gallery-section" id="gallery">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <div class="section-tag">Project Screenshots</div>
+            <h2 class="section-title">DRC Platform Gallery</h2>
+            <p class="section-subtitle">Explore the full interface of the Dispute Resolution Council application.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal reveal-delay-1" onclick="openGalleryModal('https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/admin-dashboard.jpg', 'Admin Dashboard', 'Complete admin panel with case management, user analytics, and real-time monitoring tools.')">
+                <img src="https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/admin-dashboard.jpg" alt="Admin Dashboard">
+                <div class="gallery-label">Admin Dashboard</div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-2" onclick="openGalleryModal('https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/signup.jpg', 'User Registration', 'Clean signup flow with role selection for parties, mediators, and administrators.')">
+                <img src="https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/signup.jpg" alt="Signup Page">
+                <div class="gallery-label">User Registration</div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-3" onclick="openGalleryModal('https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/signin.jpg', 'Sign In', 'Secure authentication with password recovery and social login options.')">
+                <img src="https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/signin.jpg" alt="Sign In Page">
+                <div class="gallery-label">Sign In</div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-1" onclick="openGalleryModal('https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/sectrary.jpg', 'Secretary Panel', 'Secretary interface for managing case assignments, scheduling hearings, and document filing.')">
+                <img src="https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/sectrary.jpg" alt="Secretary Panel">
+                <div class="gallery-label">Secretary Panel</div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-2" onclick="openGalleryModal('https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/register-case.jpg', 'Register Case', 'Intuitive case registration form with dispute type selection and party details.')">
+                <img src="https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/register-case.jpg" alt="Register Case">
+                <div class="gallery-label">Register Case</div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-3" onclick="openGalleryModal('https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/case-reports.jpg', 'Case Reports', 'Detailed reporting dashboard with case outcomes, timelines, and resolution statistics.')">
+                <img src="https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/case-reports.jpg" alt="Case Reports">
+                <div class="gallery-label">Case Reports</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section" id="stats">
+    <div class="section-container">
+        <div class="stats-grid">
+            <div class="stat-item reveal reveal-delay-1">
+                <div class="stat-number" data-target="50">0</div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-2">
+                <div class="stat-number" data-target="35">0</div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-3">
+                <div class="stat-number" data-target="1200">0</div>
+                <div class="stat-label">Downloads</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-4">
+                <div class="stat-number" data-target="99">0</div>
+                <div class="stat-label">% Client Satisfaction</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Process -->
+<section id="process">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <div class="section-tag">How We Work</div>
+            <h2 class="section-title">Our Proven Process</h2>
+            <p class="section-subtitle">A streamlined workflow that turns your vision into reality, on time and on budget.</p>
+        </div>
+        <div class="process-timeline">
+            <div class="process-step reveal">
+                <div class="step-content">
+                    <h3>Discovery & Strategy</h3>
+                    <p>We dive deep into your business goals, target audience, and competitive landscape to craft a tailored strategy.</p>
+                </div>
+                <div class="step-number">01</div>
+                <div class="step-spacer"></div>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-spacer"></div>
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h3>Design & Prototype</h3>
+                    <p>Wireframes evolve into high-fidelity prototypes with interactive mockups for stakeholder approval.</p>
+                </div>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-content">
+                    <h3>Development & Testing</h3>
+                    <p>Clean, scalable code meets rigorous QA. We build iteratively with your feedback at every milestone.</p>
+                </div>
+                <div class="step-number">03</div>
+                <div class="step-spacer"></div>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-spacer"></div>
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h3>Launch & Support</h3>
+                    <p>Seamless deployment, performance monitoring, and ongoing maintenance to keep everything running flawlessly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" style="background: var(--bg-secondary);">
+    <div class="section-container">
+        <div class="about-grid">
+            <div class="about-image reveal">
+                <div class="image-frame">
+                    <img src="https://zndeveloper1.wordpress.com/wp-content/uploads/2024/12/untitled-design.jpg" alt="Zain Hanif - ZN Developer">
+                </div>
+                <div class="floating-card">
+                    <div class="fc-number">5+ Years</div>
+                    <div class="fc-label">Building Digital Products</div>
+                </div>
+            </div>
+            <div class="about-content reveal">
+                <div class="section-tag">About ZN Developer</div>
+                <h2>Crafting Digital Excellence, <span style="background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">One Project at a Time</span></h2>
+                <p>"I'm Zain, a skilled web developer creating high-quality websites for businesses of all sizes. From small tasks to large projects, I manage everything efficiently with the support of a talented team."</p>
+                <p>Based in Lahore, Pakistan, we've helped businesses across the globe transform their digital presence with modern, performant, and beautifully designed web solutions.</p>
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <div class="hi-icon">🎯</div>
+                        <div class="hi-text">Pixel-Perfect Design</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="hi-icon">⚡</div>
+                        <div class="hi-text">Lightning Fast</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="hi-icon">🔒</div>
+                        <div class="hi-text">Secure & Reliable</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="hi-icon">📱</div>
+                        <div class="hi-text">Fully Responsive</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <div class="section-tag">Client Love</div>
+            <h2 class="section-title">What Our Clients Say</h2>
+            <p class="section-subtitle">Real feedback from businesses we've helped grow.</p>
+        </div>
+        <div class="testimonials-track reveal">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <blockquote>"ZN Developer transformed our outdated website into a modern, conversion-focused platform. Our leads increased by 150% within the first month of launch."</blockquote>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar t1">AK</div>
+                    <div>
+                        <div class="ta-name">Ahmad Khan</div>
+                        <div class="ta-role">CEO, TechVentures PK</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <blockquote>"Exceptional attention to detail and communication throughout the project. The e-commerce platform they built handles 10k+ daily transactions flawlessly."</blockquote>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar t2">SR</div>
+                    <div>
+                        <div class="ta-name">Sarah Rehman</div>
+                        <div class="ta-role">Founder, LuxMarket</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <blockquote>"Professional, creative, and always on time. Zain and his team delivered a complex healthcare portal that exceeded our expectations in every way."</blockquote>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar t3">MI</div>
+                    <div>
+                        <div class="ta-name">Dr. Muhammad Iqbal</div>
+                        <div class="ta-role">Director, MedCare Health</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <blockquote>"The learning platform they built for us serves 10k+ students daily. Their understanding of education tech is remarkable. Highly recommend!"</blockquote>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar t1">FA</div>
+                    <div>
+                        <div class="ta-name">Fatima Ali</div>
+                        <div class="ta-role">Head of Digital, EduFlow</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" style="background: var(--bg-secondary);">
+    <div class="section-container">
+        <div class="contact-grid">
+            <div class="contact-info reveal">
+                <div class="section-tag">Get In Touch</div>
+                <h2>Let's Build Something <span style="background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Amazing Together</span></h2>
+                <p>Schedule a private showing. Have a project in mind? We'd love to hear about it. Drop us a message and we'll get back to you within 24 hours.</p>
+                <div class="contact-methods">
+                    <a href="mailto:zainhanif3@gmail.com" class="contact-method">
+                        <div class="cm-icon">✉️</div>
+                        <div>
+                            <div class="cm-label">Email Us</div>
+                            <div class="cm-value">zainhanif3@gmail.com</div>
+                        </div>
+                    </a>
+                    <a href="tel:+923214026676" class="contact-method">
+                        <div class="cm-icon">📞</div>
+                        <div>
+                            <div class="cm-label">Call Us</div>
+                            <div class="cm-value">+92 321 4026676</div>
+                        </div>
+                    </a>
+                    <a href="https://maps.google.com/?q=Lahore,Pakistan" target="_blank" class="contact-method">
+                        <div class="cm-icon">📍</div>
+                        <div>
+                            <div class="cm-label">Location</div>
+                            <div class="cm-value">Lahore, Pakistan</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="contact-form reveal">
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Project Type</label>
+                        <input type="text" placeholder="e.g., Web Application, E-Commerce Website">
+                    </div>
+                    <div class="form-group">
+                        <label>Project Details</label>
+                        <textarea id="projectDetails" placeholder="Tell us about your project, goals, and timeline..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit" id="submitBtn">
+                        <span class="btn-text">Send Message →</span>
+                        <div class="spinner"></div>
+                    </button>
+                    <p style="text-align:center; margin-top:1rem; font-size:0.8rem; color:var(--text-muted);">Or email us directly: <a href="mailto:zainhanif3@gmail.com?subject=Project%20Inquiry&body=Hi%20Zain%2C%0A%0AI%27m%20interested%20in%20your%20web%20development%20services.%20Here%27s%20a%20brief%20description%20of%20my%20project%3A%0A%0A" style="color:var(--accent-2); text-decoration:underline;">zainhanif3@gmail.com</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-brand">
+            <div class="footer-logo">ZN Developer</div>
+            <p>Offer services to build Design of a website of Dispute Resolution Council. Based in Lahore, Pakistan — serving clients worldwide.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+                <li><a href="#services">Web Development</a></li>
+                <li><a href="#services">Mobile Apps</a></li>
+                <li><a href="#services">UI/UX Design</a></li>
+                <li><a href="#services">E-Commerce</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#project">Portfolio</a></li>
+                <li><a href="#process">Our Process</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Connect</h4>
+            <ul>
+                <li><a href="mailto:zainhanif3@gmail.com">Email</a></li>
+                <li><a href="tel:+923214026676">Phone</a></li>
+                <li><a href="https://linkedin.com/" target="_blank">LinkedIn</a></li>
+                <li><a href="https://github.com/" target="_blank">GitHub</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2024 ZN Developer. All rights reserved.</span>
+        <div class="footer-social">
+            <a href="https://twitter.com/" target="_blank" title="Twitter">🐦</a>
+            <a href="https://linkedin.com/" target="_blank" title="LinkedIn">💼</a>
+            <a href="https://instagram.com/" target="_blank" title="Instagram">📸</a>
+            <a href="https://github.com/" target="_blank" title="GitHub">🐙</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Gallery Modal -->
+<div class="modal-overlay" id="galleryModal" onclick="closeGalleryModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeGalleryModal({target:document.getElementById('galleryModal')})">✕</button>
+        <img class="modal-img" id="galleryModalImg" src="" alt="">
+        <h2 id="galleryModalTitle"></h2>
+        <p id="galleryModalDesc"></p>
+    </div>
+</div>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/923214026676?text=Hi%20Zain%2C%20I%27m%20interested%20in%20your%20web%20development%20services.%20Can%20we%20discuss%20a%20project%3F" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- Back to Top -->
+<a href="#hero" class="back-to-top" id="backToTop" onclick="smoothScroll(event, '#hero')" title="Back to top">↑</a>
+
+<script>
+    // ========== CURSOR GLOW ==========
+    const glow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', (e) => {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+    });
+
+    // ========== NAV SCROLL ==========
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+        backToTop.classList.toggle('visible', window.scrollY > 400);
+    });
+
+    // ========== MOBILE NAV ==========
+    function toggleNav() {
+        document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navLinks').classList.remove('open');
+        });
+    });
+
+    // ========== SCROLL REVEAL ==========
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ========== COUNTER ANIMATION ==========
+    function animateCounters() {
+        document.querySelectorAll('.stat-number, .hero-stat .number').forEach(counter => {
+            const target = parseInt(counter.dataset.target);
+            if (!target || counter.dataset.animated) return;
+            const rect = counter.getBoundingClientRect();
+            if (rect.top > window.innerHeight) return;
+            counter.dataset.animated = 'true';
+            let current = 0;
+            const increment = target / 60;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) { current = target; clearInterval(timer); }
+                counter.textContent = Math.floor(current) + (target === 99 ? '%' : target >= 100 ? '+' : '+');
+            }, 25);
+        });
+    }
+
+    window.addEventListener('scroll', animateCounters);
+    animateCounters();
+
+    // ========== GALLERY ==========
+    function changeGallery(dot) {
+        document.querySelectorAll('.gallery-dot').forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+        const img = document.getElementById('galleryMainImg');
+        img.style.opacity = '0';
+        setTimeout(() => {
+            img.src = dot.dataset.img;
+            img.style.opacity = '1';
+        }, 300);
+    }
+
+    // Auto-rotate gallery
+    let galleryIndex = 0;
+    const galleryDots = document.querySelectorAll('.gallery-dot');
+    setInterval(() => {
+        galleryIndex = (galleryIndex + 1) % galleryDots.length;
+        changeGallery(galleryDots[galleryIndex]);
+    }, 4000);
+
+    // ========== GALLERY MODAL ==========
+    function openGalleryModal(src, title, desc) {
+        document.getElementById('galleryModalImg').src = src;
+        document.getElementById('galleryModalTitle').textContent = title;
+        document.getElementById('galleryModalDesc').textContent = desc;
+        document.getElementById('galleryModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeGalleryModal(e) {
+        if (e && e.target !== document.getElementById('galleryModal') && !e.target.classList.contains('modal-close')) return;
+        document.getElementById('galleryModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeGalleryModal({ target: document.getElementById('galleryModal') });
+    });
+
+    // ========== FORM SUBMIT (Formspree) ==========
+    function handleSubmit(e) {
+        e.preventDefault();
+        const form = e.target;
+        const btn = document.getElementById('submitBtn');
+        const name = form.querySelector('input[placeholder="John Doe"]').value.trim();
+        const email = form.querySelector('input[placeholder="john@example.com"]').value.trim();
+        const projectType = form.querySelector('input[placeholder*="Web Application"]').value.trim();
+        const details = form.querySelector('textarea').value.trim();
+
+        if (!name || !email) {
+            showToast('Please fill in your name and email.', 'error');
+            return;
+        }
+
+        btn.classList.add('loading');
+        btn.disabled = true;
+
+        // Build email body
+        const subject = encodeURIComponent('New Project Inquiry from ' + name);
+        const body = encodeURIComponent(
+            'Hi Zain,\n\n' +
+            'I\'m interested in your web development services.\n\n' +
+            'Name: ' + name + '\n' +
+            'Email: ' + email + '\n' +
+            (projectType ? 'Project Type: ' + projectType + '\n' : '') +
+            (details ? '\nProject Details:\n' + details + '\n' : '') +
+            '\n---\nSent from ZN Developer website contact form'
+        );
+
+        // Try FormSubmit.co first (free, no registration needed)
+        const formSubmitUrl = 'https://formsubmit.co/zainhanif3@gmail.com';
+
+        fetch(formSubmitUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+                name: name,
+                email: email,
+                projectType: projectType,
+                message: details,
+                _subject: 'New Project Inquiry from ' + name,
+                _captcha: 'false'
+            })
+        })
+        .then(response => {
+            if (response.ok) {
+                btn.classList.remove('loading');
+                btn.innerHTML = '<span class="btn-text">✓ Message Sent!</span>';
+                btn.style.background = 'linear-gradient(135deg, #00b894, #00cec9)';
+                showToast('Message sent successfully! We\'ll get back to you within 24 hours.', 'success');
+                form.reset();
+                setTimeout(() => {
+                    btn.innerHTML = '<span class="btn-text">Send Message →</span>';
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }, 3000);
+            } else {
+                throw new Error('FormSubmit failed, falling back to mailto');
+            }
+        })
+        .catch(() => {
+            // Fallback: open email client with pre-filled data
+            btn.classList.remove('loading');
+            btn.disabled = false;
+            window.location.href = 'mailto:zainhanif3@gmail.com?subject=' + subject + '&body=' + body;
+            showToast('Opening your email client... If it doesn\'t open, email us at zainhanif3@gmail.com', 'info');
+            setTimeout(() => {
+                btn.innerHTML = '<span class="btn-text">Send Message →</span>';
+                btn.style.background = '';
+            }, 2000);
+        });
+    }
+
+    // ========== TOAST NOTIFICATIONS ==========
+    function showToast(message, type = 'info') {
+        const existing = document.querySelector('.toast');
+        if (existing) existing.remove();
+
+        const toast = document.createElement('div');
+        toast.className = 'toast toast-' + type;
+        toast.innerHTML = `
+            <span>${type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ'}</span>
+            <span>${message}</span>
+            <button onclick="this.parentElement.remove()" style="background:none;border:none;color:inherit;font-size:1.2rem;cursor:pointer;margin-left:0.5rem;">×</button>
+        `;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.classList.add('show'), 10);
+        setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 6000);
+    }
+
+    // ========== SMOOTH SCROLL HELPER ==========
+    function smoothScroll(e, selector) {
+        e.preventDefault();
+        const target = document.querySelector(selector);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ========== SMOOTH SCROLL ==========
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+</script>
+</body>
+</html>
